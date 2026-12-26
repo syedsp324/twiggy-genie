@@ -1,0 +1,9 @@
+mcp==1.30.0
+fastapi
+uvicorn[standard]
+sqlalchemy>=2
+psycopg[binary]
+openai
+httpx
+pytest
+email-validator

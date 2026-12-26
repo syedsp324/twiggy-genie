@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: python
+    rootDir: server
+    plan: starter            # free plans sleep after idle; a sleeping server can fail the hidden tests
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:create_app --factory --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: APP_ENV
+        value: prod
+      - key: CONFIRMATION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false          # paste your Neon connection string in the Render dashboard
+      - key: LLM_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false

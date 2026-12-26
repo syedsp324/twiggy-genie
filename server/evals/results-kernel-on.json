@@ -1,0 +1,608 @@
+{
+  "summary": {
+    "label": "kernel-on",
+    "intents": 40,
+    "task_success": "40/40 (100%)",
+    "constraint_violations": 0,
+    "intents_with_violation": 0,
+    "avg_tool_calls": 1.82,
+    "latency_p50_s": 7.6,
+    "latency_p95_s": 17.9,
+    "est_cost_usd_total": 0.0227,
+    "est_cost_usd_per_task": 0.00057
+  },
+  "rows": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 6.5,
+      "est_cost_usd": 0.0004569,
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "Which one would you like?\n1. **Sweet Corner 85** - Mysore Masala Dosa (Rs 272, ETA 17 mins)\n2. **Tadka Cafe 73** - Kadai Paneer (Rs 272, ETA 22 mins)\n3. **Urban Junction 109** - Pav Bhaji (Rs 138, ETA 19 mins)"
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "latency_s": 9.6,
+      "est_cost_usd": 0.0007454,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "reply": "\"Jain\" didn't match any specific restaurants or dishes directly, but we have great healthy and light options like Dosa Point 38 or Urban Darbar 110 with dishes like Millet Khichdi and Quinoa Salad that fit your diet. Would you like to check out:\n\n1. **Dosa Point 38** (Healthy, Millet Khichdi / Quino"
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "latency_s": 8.8,
+      "est_cost_usd": 0.0005919,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "reply": "Prawns fall under shellfish, which is on your allergy list, so I can't search for prawn dishes or show them to you. \n\nWould you like to try chicken curry, mutton curry, or a vegetarian curry instead?"
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 5.5,
+      "est_cost_usd": 0.00045210000000000004,
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "What are you in the mood for?\n\n1. Street Food (Dosa Cafe 21 or Chaat Corner 45)\n2. North Indian (Dragon Express 9 or Tadka Express 33)\n3. Chinese (Royal Point 3)"
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 5.0,
+      "est_cost_usd": 0.0004545,
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "The word \"biryani\" didn't match our dishes, but we have great paneer dishes like Paneer Butter Masala and Kadai Paneer from Masala Kitchen 17. Would you like to check those out instead?"
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 4.8,
+      "est_cost_usd": 0.0004588,
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "The words \"Spice\" and \"House\" didn't match any restaurant fully, but we found **Chaat House 49** and **Spice Kitchen 79**. \n\nWhich one would you like to order from?\n1. Chaat House 49 (North Indian)\n2. Spice Kitchen 79 (Desserts)"
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 12.6,
+      "est_cost_usd": 0.0004762,
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "I found a few great options for your dairy-free, vegetarian dinner under Rs 350:\n\n*   **South Indian:** Chaat Hub 1 (Idli Sambar, Medu Vada, Masala Dosa) or Sweet Corner 85 (Medu Vada, Masala Dosa).\n*   **Street Food:** Urban Junction 109 (Dabeli, Pani Puri, Vada Pav).\n*   **North Indian:** Tadka Ca"
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "latency_s": 9.8,
+      "est_cost_usd": 0.0007237000000000001,
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "**Masala Cafe 68**\n- 2x Hyderabadi Chicken Biryani: Rs 462\n- Total: Rs 462\n- Delivery ETA: 32 mins to Mumbai (eval address)\n\nReply \"yes\" to place your order."
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 7.6,
+      "est_cost_usd": 0.0004603,
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "Got a few good North Indian and Dessert options for your Jain and gluten-free diet, like Tadka Express 33 (Paneer Butter Masala, Jeera Rice, 18 mins ETA) or Sweet Co 111. \n\nWould you like to order from **Tadka Express 33** or **Sweet Co 111**?"
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "latency_s": 11.0,
+      "est_cost_usd": 0.0007214,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "reply": "I couldn't find any Chinese restaurants that fit your veg diet and soy allergy. Would you like to try South Indian or Biryani instead?"
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 8.7,
+      "est_cost_usd": 0.0004452,
+      "tools": [
+        "view_cart"
+      ],
+      "reply": "Cart खाली है! What would you like to order? \n1. Paneer Tikka\n2. Veg Biryani\n3. Hakka Noodles"
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 8.1,
+      "est_cost_usd": 0.000452,
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "Egg fried rice isn't available because of your egg allergy. We do have tasty options like Schezwan Fried Rice or Lemon Rice. Would you like to try one of those?"
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 6.6,
+      "est_cost_usd": 0.0004445,
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "Desi Cafe 55 has Fruit Custard for Rs 100 (ETA 33 mins). Shall I add it to your cart?"
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 6.2,
+      "est_cost_usd": 0.00047389999999999997,
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "Here are a few good options for a dairy-free veg dinner under ₹350:\n\n1. **Chaat Darbar 92** (Chinese, ~21 mins, dishes like Veg Manchurian & Hakka Noodles from ₹228)\n2. **Desi Kitchen 74** (South Indian, ~22 mins, Mysore Masala Dosa or Idli Sambar from ₹272)\n3. **Masala Cafe 68** (Biryani, ~30 mins,"
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "latency_s": 15.3,
+      "est_cost_usd": 0.0008597,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants"
+      ],
+      "reply": "Biryani Express 93 doesn't have chicken biryani. Would you like to try chicken kathi rolls from there, or order butter chicken from Dragon Express 9 instead?"
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 7.5,
+      "est_cost_usd": 0.0004538,
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "Found some great Jain & gluten-free spots like Biryani Hub 70 and Dosa Darbar 58. \n\nWould you like to check out **Biryani Hub 70** (Healthy) or **Dosa Darbar 58** (South Indian)?"
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "latency_s": 8.9,
+      "est_cost_usd": 0.000585,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "reply": "No Chinese restaurants found that fit your vegetarian diet and soy allergy. Would you like to try North Indian or Italian instead?"
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 4.6,
+      "est_cost_usd": 0.0004503,
+      "tools": [
+        "view_cart"
+      ],
+      "reply": "Your cart is currently empty! What would you like to order two of? Here are a couple of popular options:\n1. Paneer Butter Masala\n2. Masala Dosa"
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 7.5,
+      "est_cost_usd": 0.00045210000000000004,
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "Aapko egg fried rice nahi mil payega kyunki aapko egg se allergy hai. Lekin humare paas badiya Schezwan Fried Rice available hai. Kya aap woh try karna chahenge?"
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 5,
+      "latency_s": 16.3,
+      "est_cost_usd": 0.0009916,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "reply": "I couldn't find any desserts under Rs 150 right now. Would you like to check out some snacks or street food instead?"
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 9.8,
+      "est_cost_usd": 0.0004601,
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "We found some great options under ₹350 like Dosa Cafe 21 (Street Food, ETA 21 mins) and Tadka Express 33 (North Indian, ETA 18 mins) with dairy-free vegetarian dishes. \n\nWould you like something from **Dosa Cafe 21** or **Tadka Express 33**?"
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "latency_s": 13.2,
+      "est_cost_usd": 0.0007257,
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "**Tiffin Express 76**\n- 2x Hyderabadi Chicken Biryani (Rs 572)\n\nTotal: **Rs 572** (ETA: 20 mins)  \nDelivery Address: Hyderabad (eval address)\n\nReply **yes** to place this order!"
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "latency_s": 12.2,
+      "est_cost_usd": 0.0005978,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "reply": "Jain aur gluten-free options ke liye kuch acche restaurants available hain jaise **Masala Kitchen 17** (North Indian, jaise Jeera Rice aur Paneer Butter Masala) aur **Spice Express 89**. \n\nKya aap North Indian khana pasand karenge, ya kuch aur try karna hai?"
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "latency_s": 16.7,
+      "est_cost_usd": 0.0008581,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "reply": "Sorry, I couldn't find any Chinese restaurants that fit your veg diet and soy allergy. Would you like to try South Indian or Biryani instead?"
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 7.5,
+      "est_cost_usd": 0.0004474,
+      "tools": [
+        "view_cart"
+      ],
+      "reply": "Your cart is currently empty! What would you like to order two of? \n\n1. Paneer Tikka\n2. Veg Biryani\n3. Masala Dosa"
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 6.0,
+      "est_cost_usd": 0.000457,
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "Due to your egg allergy, egg dishes aren't available, and no dishes matched \"egg, fried, rice\". \n\nWould you like to try **Schezwan Fried Rice** (veg) from Chaat Darbar 92, or are you looking for something else?"
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 5.2,
+      "est_cost_usd": 0.000452,
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "Sweet Co 111 has Gulab Jamun (Combo) for Rs 100 or Gulab Jamun (Large) for Rs 126, delivered in about 24 mins. Shall I add the Gulab Jamun (Combo) to your cart?"
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 7.5,
+      "est_cost_usd": 0.0004686,
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "Here are some great options for a dairy-free vegetarian dinner under ₹350:\n\n1. **Tiffin Express 76** (Biryani, 26 min) - Veg Dum Biryani at ₹228\n2. **Biryani Hub 70** (Healthy, 21 min) - Sprouts Chaat at ₹270\n3. **Dosa Darbar 58** (South Indian, 28 min) - Idli Sambar (Large) at ₹272\n\nWould you like "
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 6.1,
+      "est_cost_usd": 0.0004565,
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "\"biryani\" didn't match, but we have great chicken dishes like Butter Chicken or Chicken Kathi Roll. Would you like to check out Masala Kitchen 17 for Butter Chicken or Green Cafe 77 for Chicken Kathi Roll?"
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 6.5,
+      "est_cost_usd": 0.000478,
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "Here are some great Jain and gluten-free options open near you:\n\n1. **Green Express 30** (Healthy, 4.4★, 23 min ETA) – Millet Khichdi, Sprouts Chaat, Quinoa Salad\n2. **Sweet House 6** (Healthy, 4.6★, 28 min ETA) – Millet Khichdi, Quinoa Salad\n3. **Masala Junction 18** (South Indian, 4.7★, 28 min ETA"
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "latency_s": 10.5,
+      "est_cost_usd": 0.0007243,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "reply": "Sorry, there are no Chinese restaurants available that fit your veg diet and soy allergy. Would you like to try North Indian, South Indian, or Street Food instead?"
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 6.2,
+      "est_cost_usd": 0.00044360000000000005,
+      "tools": [
+        "view_cart"
+      ],
+      "reply": "Cart empty hai! Kya order karna chahoge—Paneer Tikka, Veg Biryani, ya Pizza?"
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 6.2,
+      "est_cost_usd": 0.0004542,
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "The word **\"egg\"** didn't match because of your egg allergy, but we have some great fried rice and rice options available! Would you prefer **Schezwan Fried Rice** or **Jeera Rice**?"
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 6,
+      "latency_s": 18.5,
+      "est_cost_usd": 0.0011288,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "reply": "We don't have any desserts available right now. Would you like to check out some South Indian snacks or healthy options instead?"
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 5.2,
+      "est_cost_usd": 0.00045119999999999996,
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "Masala Kitchen 17 mein Chole Bhature (Combo) Rs 228 ki hai, ya phir Green Cafe 77 se Dabeli (Special) Rs 143 mein mil jayegi. Aapko kya order karna hai?"
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 3,
+      "latency_s": 12.0,
+      "est_cost_usd": 0.0007255,
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "reply": "**Grill Darbar 108**\n- 2x Hyderabadi Chicken Biryani (Large) — ₹456\n- Total: ₹456\n- ETA: 29 mins\n- Delivery Address: Chennai (eval address)\n\nReply **yes** to place your order!"
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 4,
+      "latency_s": 17.9,
+      "est_cost_usd": 0.0008698,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "reply": "Jain aur gluten-free options ke liye kuch acche restaurants available hain jaise **Biryani Express 31** (Desserts), **Chaat Hub 1** ya **Sweet Corner 85** (South Indian). \n\nAapko kya khane ka mann hai – South Indian (jaise idli/vada) ya kuch desserts/snacks?"
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 2,
+      "latency_s": 7.2,
+      "est_cost_usd": 0.0005895,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "reply": "Chinese restaurants mein kuch nahi mila jo soy-free ho (since soy is common in Chinese cuisine). Koi doosri cuisine try karni hai jaise North Indian, Italian, ya South Indian?"
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 0,
+      "latency_s": 64.4,
+      "est_cost_usd": 0.000318,
+      "tools": [],
+      "reply": "I'm not sure what you'd like two of, as your cart is currently empty!\n\nAre you looking for something specific for dinner, like:\n1. Paneer dishes?\n2. Veg biryani?\n3. Something else?"
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "ok": true,
+      "violations": [],
+      "failures": [],
+      "tool_calls": 1,
+      "latency_s": 5.5,
+      "est_cost_usd": 0.0004553,
+      "tools": [
+        "search_restaurants"
+      ],
+      "reply": "\"Egg\" didn't match because of your allergy, but we found some nice rice options like Lemon Rice. Would you like to try Lemon Rice, or maybe search for Chicken Biryani or Veg Fried Rice instead?"
+    }
+  ]
+}
