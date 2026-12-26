@@ -1,6 +1,7 @@
 :root { color-scheme: light; }
 html, body, #root { height: 100%; margin: 0; }
-body { background: var(--color-background-body); }
+body { background: #ffffff; }
+.auth-shell { background: linear-gradient(180deg, #fff7f0 0%, #ffffff 70%); }
 .logo-mark { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-element);
   background: #e8590c; color: #fff; font-weight: 800; }
 .bowl-frame { border: 0; width: 100%; height: 100%; display: block; background: transparent; }
@@ -12,3 +13,28 @@ body { background: var(--color-background-body); }
   .cart-toggle { display: inline-flex; }
 }
 @media (max-width: 760px) { .auth-hero { display: none; } }
+
+/* Palette: white canvas, warm-grey panels, one orange accent (food, brand mark, primary actions). */
+#root, #root * {
+  --color-accent: #e8590c;
+  --color-accent-muted: #fde9db;
+  --color-on-accent: #ffffff;
+  --color-icon-accent: #e8590c;
+  --color-info: #e8590c;
+  --color-info-muted: #fde9db;
+  --color-text-accent: #c2410c;
+  --color-text-info: #c2410c;
+  --color-on-info: #ffffff;
+  --color-on-info-muted: #a63f06;
+  --color-border-info: #f3b48a;
+  --color-icon-info: #e8590c;
+  --color-background-body: #ffffff;
+  --color-background-surface: #ffffff;
+  --color-background-card: #ffffff;
+  --color-background-muted: #f7f4f0;
+  --color-border: #ece6df;
+}
+.phase-badge { background: #fde9db !important; color: #a63f06 !important; }
+.genie-header .astryx-button, .genie-header .astryx-button * { color: #c2410c; }
+.genie-header .logo-mark { color: #fff; }
+.astryx-chat-composer button[aria-label*="peak"] svg { color: #c2410c; }

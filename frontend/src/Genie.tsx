@@ -126,7 +126,7 @@ export function Genie({profile, onLogout}: {profile: Profile; onLogout: () => vo
           <HStack gap={2} vAlign="center">
             <span className="logo-mark" aria-hidden="true">T</span>
             <Heading level={5}>Twiggy Genie</Heading>
-            <Badge label={PHASES[phase] || phase} variant={phase === 'PREVIEWED' ? 'warning' : phase === 'ORDERED' ? 'success' : 'info'} />
+            <Badge className="phase-badge" label={PHASES[phase] || phase} variant={phase === 'PREVIEWED' ? 'warning' : phase === 'ORDERED' ? 'success' : 'info'} />
           </HStack>
           <HStack gap={2} vAlign="center">
             <Button className="cart-toggle" label={`Cart${cartCount ? ` (${cartCount})` : ''}`} variant="secondary" size="sm" onClick={() => setCartOpen(true)} />
