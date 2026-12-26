@@ -9,7 +9,7 @@ import {App} from './App';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Theme theme={themes[defaultThemeSlug as keyof typeof themes]}>
+    <Theme theme={themes[defaultThemeSlug as keyof typeof themes]} mode="light">
       <App />
     </Theme>
   </StrictMode>,

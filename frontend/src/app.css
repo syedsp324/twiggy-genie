@@ -1,3 +1,4 @@
+:root { color-scheme: light; }
 html, body, #root { height: 100%; margin: 0; }
 body { background: var(--color-background-body); }
 .logo-mark { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-element);
