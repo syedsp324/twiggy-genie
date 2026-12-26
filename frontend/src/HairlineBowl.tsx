@@ -25,7 +25,7 @@ export function HairlineBowl({surface = 'var(--color-background-card)', play = f
       const plate = rgbOf(cs.backgroundColor), ink = rgbOf(cs.color);
       const dark = plate[0] + plate[1] + plate[2] < 384;
       const q = new URLSearchParams({
-        plate: hex(plate), hi: dark ? 'ff8a3d' : 'e8590c',
+        plate: hex(plate), hi: '8e4fc2',
         edge: hex(mix(plate, ink, 0.55)), mid: hex(mix(plate, ink, 0.32)), lo: hex(mix(plate, ink, 0.14)),
       });
       if (play) q.set('play', '1');

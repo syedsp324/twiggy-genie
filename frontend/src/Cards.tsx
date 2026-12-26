@@ -18,7 +18,7 @@ export function PreviewCard({preview, isActive, isConfirming, onConfirm, onChang
       <VStack gap={3}>
         <HStack justify="between" vAlign="center">
           <Heading level={5}>Order preview</Heading>
-          <Badge label={isActive ? 'Waiting for your yes' : 'Closed'} variant={isActive ? 'warning' : 'neutral'} />
+          <Badge className={isActive ? 'coral-badge' : 'quiet-badge'} label={isActive ? 'Waiting for your yes' : 'Closed'} />
         </HStack>
         <Text color="secondary">{c.restaurant_name}</Text>
         <VStack gap={2}>
@@ -40,7 +40,7 @@ export function PreviewCard({preview, isActive, isConfirming, onConfirm, onChang
         {isActive && (
           <HStack gap={2}>
             <Button label={isConfirming ? 'Confirming...' : 'Confirm order'} variant="primary" isLoading={isConfirming} onClick={onConfirm} />
-            <Button label="Change something" variant="ghost" isDisabled={isConfirming} onClick={onChange} />
+            <Button className="link-btn" label="Change something" variant="ghost" isDisabled={isConfirming} onClick={onChange} />
           </HStack>
         )}
       </VStack>
@@ -75,7 +75,7 @@ export function TrackCard({order}: {order: PlacedOrder}) {
       <VStack gap={3}>
         <HStack justify="between" vAlign="center">
           <Heading level={5}>Order placed</Heading>
-          <Badge label={status === 'CANCELLED' ? 'Cancelled' : NAMES[status] || status} variant={status === 'DELIVERED' ? 'success' : status === 'CANCELLED' ? 'error' : 'info'} />
+          <Badge className={status === 'DELIVERED' ? '' : status === 'CANCELLED' ? 'quiet-badge' : 'coral-badge'} label={status === 'CANCELLED' ? 'Cancelled' : NAMES[status] || status} variant={status === 'DELIVERED' ? 'success' : status === 'CANCELLED' ? 'error' : 'info'} />
         </HStack>
         <Text color="secondary">{order.restaurant_name} · {rupees(order.total)} · #{order.order_id.slice(0, 8)}</Text>
         {status === 'CANCELLED' ? (
@@ -87,7 +87,7 @@ export function TrackCard({order}: {order: PlacedOrder}) {
         )}
         {mins != null && status !== 'DELIVERED' && status !== 'CANCELLED' && <Text size="sm" color="secondary">About {mins} min to go</Text>}
         {err && <Banner status="error" title={err} />}
-        {cancellable && <Button label="Cancel order" variant="destructive" size="sm" onClick={cancel} />}
+        {cancellable && <Button className="quiet-btn" label="Cancel order" variant="destructive" size="sm" onClick={cancel} />}
       </VStack>
     </Card>
   );

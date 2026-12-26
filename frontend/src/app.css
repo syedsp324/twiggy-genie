@@ -1,12 +1,10 @@
 :root { color-scheme: light; }
 html, body, #root { height: 100%; margin: 0; }
-body { background: #ffffff; }
-.auth-shell { background: linear-gradient(180deg, #fff7f0 0%, #ffffff 70%); }
+body { background: #ede3f6; }
+
 .logo-mark { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-element);
   background: #e8590c; color: #fff; font-weight: 800; }
 .bowl-frame { border: 0; width: 100%; height: 100%; display: block; background: transparent; }
-.genie-header { border-bottom: 1px solid var(--color-border); background: var(--color-background-surface); }
-.cart-aside { border-left: 1px solid var(--color-border); background: var(--color-background-surface); }
 .cart-toggle { display: none; }
 @media (max-width: 900px) {
   .cart-aside { display: none; }
@@ -14,27 +12,53 @@ body { background: #ffffff; }
 }
 @media (max-width: 760px) { .auth-hero { display: none; } }
 
-/* Palette: white canvas, warm-grey panels, one orange accent (food, brand mark, primary actions). */
+/* Palette 60/30/10: cream 60% (canvas), navy 30% (header, cart panel, text), coral 10% (accent). */
 #root, #root * {
-  --color-accent: #e8590c;
-  --color-accent-muted: #fde9db;
-  --color-on-accent: #ffffff;
-  --color-icon-accent: #e8590c;
-  --color-info: #e8590c;
-  --color-info-muted: #fde9db;
-  --color-text-accent: #c2410c;
-  --color-text-info: #c2410c;
-  --color-on-info: #ffffff;
-  --color-on-info-muted: #a63f06;
-  --color-border-info: #f3b48a;
-  --color-icon-info: #e8590c;
-  --color-background-body: #ffffff;
-  --color-background-surface: #ffffff;
-  --color-background-card: #ffffff;
-  --color-background-muted: #f7f4f0;
-  --color-border: #ece6df;
+  --color-accent: #c4a2e8;
+  --color-accent-muted: #e6d6f5;
+  --color-on-accent: #3b1f4f;
+  --color-icon-accent: #c4a2e8;
+  --color-info: #c4a2e8;
+  --color-info-muted: #e6d6f5;
+  --color-on-info: #3b1f4f;
+  --color-on-info-muted: #4b2a66;
+  --color-border-info: #b894dc;
+  --color-icon-info: #c4a2e8;
+  --color-text-accent: #6b3a8f;
+  --color-text-info: #6b3a8f;
+  --color-text-primary: #3b1f4f;
+  --color-text-secondary: #6d5a80;
+  --color-background-body: #ede3f6;
+  --color-background-surface: #ede3f6;
+  --color-background-card: #f8f3fc;
+  --color-background-muted: #ddcdee;
+  --color-border: #d3c0e6;
 }
-.phase-badge { background: #fde9db !important; color: #a63f06 !important; }
-.genie-header .astryx-button, .genie-header .astryx-button * { color: #c2410c; }
-.genie-header .logo-mark { color: #fff; }
-.astryx-chat-composer button[aria-label*="peak"] svg { color: #c2410c; }
+.logo-mark { background: #3b1f4f; color: #d9b8f5; }
+.auth-shell { background: #ede3f6; }
+.genie-header { background: #3b1f4f; border-bottom: 0; }
+.cart-aside { background: #3b1f4f; border-left: 0; }
+.genie-header, .genie-header *, .cart-aside, .cart-aside * {
+  --color-text-primary: #ede3f6;
+  --color-text-secondary: #cdbbe0;
+  --color-background-muted: rgba(237, 227, 246, 0.10);
+  --color-border: rgba(237, 227, 246, 0.18);
+  --color-text-accent: #d9b8f5;
+  --color-text-info: #d9b8f5;
+}
+.genie-header .astryx-button, .genie-header .astryx-button * { color: #ede3f6; }
+.genie-header .logo-mark { background: #c4a2e8; color: #3b1f4f; }
+.phase-badge { background: #c4a2e8 !important; color: #3b1f4f !important; }
+.astryx-chat-composer button[aria-label*="peak"] svg { color: #6b3a8f; }
+@media (max-width: 900px) { .cart-aside { display: none; } .cart-toggle { display: inline-flex; } }
+@media (max-width: 760px) { .auth-hero { display: none; } }
+.genie-header, .genie-header *, .cart-aside, .cart-aside * { color: #ede3f6; }
+.cart-aside .astryx-card, .cart-aside .astryx-card *, .cart-aside .astryx-banner, .cart-aside .astryx-banner *,
+.cart-aside .astryx-badge, .cart-aside .astryx-badge * { color: #3b1f4f; }
+.genie-header .logo-mark, .genie-header .phase-badge { color: #3b1f4f; }
+.coral-badge { background: #c4a2e8 !important; color: #3b1f4f !important; }
+.quiet-badge { background: #ddcdee !important; color: #3b1f4f !important; }
+.link-btn, .link-btn * { color: #6b3a8f !important; }
+.cart-aside .astryx-badge.coral-badge { color: #3b1f4f; }
+.quiet-btn { background: #ddcdee !important; } .quiet-btn, .quiet-btn * { color: #3b1f4f !important; }
+.astryx-switch { background: #ddcdee; }
