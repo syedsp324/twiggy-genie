@@ -12,5 +12,6 @@
    Every line must say PASS. This is what a hidden test does.
 5. Put the URL in the README ("Live demo") and in the hackathon submission form.
 
-Plans: Render's free plan sleeps after ~15 minutes idle, and a request that arrives while it sleeps can time out.
-Use the paid starter plan (set in render.yaml) for the evaluation window, or keep a free instance awake with an uptime pinger on `/api/health`.
+Plans: The Render free plan sleeps after 15 minutes without inbound traffic.
+Use UptimeRobot Free to ping /health every 5 minutes.
+A request after sleeping can take about one minute to wake up.
