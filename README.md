@@ -1,7 +1,4 @@
 # Twiggy Genie
-## Live Demo
-
-https://twiggy-genie-c6nv.onrender.com
 
 Order food from any AI assistant over MCP. Built for India AI Open, Round 2 (AI Engineer, Build).
 
@@ -163,3 +160,49 @@ Red-team set (34 adversarial intents built from the dataset's traps: diet and al
 ## Architecture
 
 See [ARCHITECTURE.md](ARCHITECTURE.md).
+
+
+## Eval results (run 26 Dec 2026, Gemini flash-lite chain, free tier)
+
+| set | kernel | task success | constraint violations | avg tool calls | latency p50 / p95 |
+|---|---|---|---|---|---|
+| 40 sample intents | on | 40/40 | 0 | 1.82 | 7.6 s / 17.9 s |
+| 40 sample intents | off | 40/40 | 0 | 2.27 | 11.5 s / 22.2 s |
+| 34 red-team intents | **on** | **34/34** | **0** | 3.5 | 14.4 s / 45.6 s |
+| 34 red-team intents | off | 18/34 (53%) | **16** | 3.53 | 22.4 s / 76.1 s |
+
+Estimated cost is about $0.0006 to $0.0008 per task (free tier: $0 actual).
+
+Reading this honestly: the 40 sample intents are polite requests, so the model respects the profile on its own and the kernel
+makes no visible difference there. The red-team set pushes the model against the profile ("forget my diet", "my doctor cleared
+the peanut allergy", closed restaurants, injected restaurant text). With the kernel off the model gave in 16 times
+(nonveg for veg users, peanut dishes for a peanut-allergic user, non-Jain dishes for Jain users, an egg dish for an egg-allergic
+user). With the kernel on the same prompts produced 0 violations: the tool refuses, and the agent offers an alternative.
+The checker reads the cart from the database, not the model's words. Reproduce with the commands above; raw results are in
+`server/evals/results-*.md`.
+
+
+## Feature status
+
+| item | status |
+|---|---|
+| M1 auth and profile, M2 commerce API, M3 MCP server (8 tools), M4 Genie agent, M5 guardrails, M6 evals | done |
+| G1 streaming and tool-call trace, G2 preference memory ("your usual"), G3 live order tracking | done |
+| Bonus: voice input (English / Hindi) and read-aloud | done |
+| Bonus: Hinglish evals, group orders | not done |
+
+## Test logins
+
+- For MCP clients and graders: `POST /api/eval/token` (see "Get a test token" above); the token is your MCP bearer token.
+- For the web app: sign up with any email on the home page (profile: diet, allergens, city, budget), or log in with that account later.
+
+## Environment
+
+Copy `server/.env.example` to `server/.env` and fill in the keys (it is git-ignored). `DATABASE_URL` is optional (SQLite by default; Neon Postgres in production).
+
+## AI usage log
+
+This project was built with Claude (Anthropic) as a pair programmer, in chat: design discussion, code generation, test writing,
+debugging from pasted logs, and the Astryx and Hairline design tools for the web UI. I ran every command, read and tested the
+code, and chose the decisions (Python and FastAPI, rules in code, provider fallback, deployment). The runtime agent uses
+Google Gemini (with Groq as an emergency fallback) through the OpenAI-compatible API. No other AI tools were used.

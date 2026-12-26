@@ -53,3 +53,27 @@
 `pytest` (110+ tests): kernel unit tests, property tests over the whole dataset, API, MCP over HTTP, and the agent with a
 scripted LLM (forged ids, same-turn ordering, stale yes, injection). `evals/run_evals.py` runs the 40 sample intents
 against the real model and checks the *cart in the database*, not the model's words.
+
+
+## Data model
+
+| table | key columns | notes |
+|---|---|---|
+| users | id, email (unique), password_hash, diet, allergens (JSON), budget, city, address, lat/lng, is_eval | profile drives every safety check |
+| api_tokens | user_id, token_hash (sha256), kind (session / mcp / eval), revoked_at | raw tokens are never stored |
+| restaurants | id, city, cuisine, lat/lng, is_open, description, description_raw, description_flagged | injected text is flagged and cleaned; raw kept for audit |
+| dishes | id, restaurant_id, veg_type, jain_friendly, allergens (null = unknown), price, prep_minutes | unknown allergens are treated as unsafe |
+| carts / cart_items | one cart per user; (cart_id, dish_id, quantity) | one restaurant per cart |
+| confirmations | user_id, cart_hash, total, high_value, expires_at, used_at | the signed id is checked against this row; single use |
+| orders | user_id, restaurant_id, items (snapshot JSON), total, status, timestamps | status advanced by the simulator |
+
+## Trade-offs
+
+- **Rules in code, not in the prompt.** Costs a few more tool round trips (about 1.8 per task on the sample set, 3.5 on adversarial
+  ones) but a persuaded model cannot break a rule. Evals: 16 violations with the kernel off, 0 with it on.
+- **Agent calls our own MCP server over loopback HTTP.** Slightly slower than calling functions, but one code path for the
+  web app and outside clients.
+- **Stateless MCP + signed ids.** Easy to scale and deploy on a free host; the cost is one DB read per confirmation.
+- **Provider fallback chain on free tiers.** Survives overload and quota limits; replies can be slower when a provider is down.
+- **Order simulator runs in the API process.** Simple and testable; a real system would use a worker queue.
+- **Built UI committed to the repo.** No Node needed on the host; the cost is a larger diff when the UI changes.
